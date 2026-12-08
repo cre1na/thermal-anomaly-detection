@@ -385,6 +385,17 @@ CSV_HEADER = [
     "n_objects", "total_area_px", "max_intensity", "bboxes",
 ]
 
+# CSV format for Turkish-locale Microsoft Excel: ";" column separator, "," decimal mark
+CSV_SEP = ";"
+CSV_DECIMAL = ","
+
+
+def _excel_value(v):
+    """Writes floats with a comma decimal mark (255.0 -> 255,0); other values unchanged."""
+    if isinstance(v, float):
+        return repr(v).replace(".", CSV_DECIMAL)
+    return v
+
 
 class AlarmPanel:
     """
@@ -427,7 +438,7 @@ class AlarmPanel:
         if reset_log or not os.path.isfile(log_path):
             # utf-8-sig writes a BOM at the start of the new file (Excel then reads it as UTF-8)
             with open(log_path, "w", newline="", encoding="utf-8-sig") as f:
-                csv.writer(f).writerow(CSV_HEADER)
+                csv.writer(f, delimiter=CSV_SEP).writerow(CSV_HEADER)
 
     #decision logic
     def evaluate(self, regions, image_shape):
@@ -489,7 +500,7 @@ class AlarmPanel:
     def _write(self, alert):
         # Plain utf-8 when appending, so no second BOM is written in the middle of the file
         with open(self.log_path, "a", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerow([alert[k] for k in CSV_HEADER])
+            csv.writer(f, delimiter=CSV_SEP).writerow([_excel_value(alert[k]) for k in CSV_HEADER])
 
     #visualization
     @staticmethod
@@ -524,7 +535,7 @@ class AlarmPanel:
     def read_log(self):
         """Returns the CSV log file as a pandas DataFrame."""
         import pandas as pd
-        return pd.read_csv(self.log_path, encoding="utf-8-sig")
+        return pd.read_csv(self.log_path, sep=CSV_SEP, decimal=CSV_DECIMAL, encoding="utf-8-sig")
 
 
 # 6) DASHBOARD COMPOSITION AND VIDEO EXPORT
