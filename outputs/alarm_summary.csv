@@ -1,0 +1,3 @@
+﻿Dataset,Images,FIRE alarms,INTRUDER warnings,Fire Detection Rate (%),False Alarm Rate (%)
+Fire,755,186,690,24.64,
+Non-Fire (FP Test),37,12,32,,32.43
