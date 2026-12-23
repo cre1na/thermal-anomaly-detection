@@ -1,11 +1,5 @@
 # Anomaly Detection (Fire/People) in Thermal Camera Images
-İSTÜN – Görüntü İşleme Dersi Final Projesi · **Deep Learning kullanılmamıştır.**
-
-| Üye | No | Dosya |
-|---|---|---|
-| Cansu Ergün | 240610010 | `src/preprocessing.py` (Modül 1), `src/temporal.py` (Modül 3) |
-| Asya Fıçıcı | 240610016 | `src/features.py` (Modül 2) |
-| İlknur Armutoğlu | 240610045 | `src/evaluation.py` (Modül 4 + metrikler) |
+Image Processing Final Project · **Deep Learning kullanılmamıştır.**
 
 ## Kurulum
 ```powershell
